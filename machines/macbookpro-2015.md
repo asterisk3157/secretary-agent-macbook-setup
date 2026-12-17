@@ -71,6 +71,8 @@ OCLP の pkg を入れると、アプリは `/Library/Application Support/Dortan
 2. 「Post-Install Root Patch」を当てて、再起動する。グラフィックと Wi-Fi のパッチが当たる
 3. USB メモリを抜いて再起動し、そのまま Sequoia が起動すれば完了
 
+Root Patch を当てると、macOS の保護(SIP)の一部がゆるみ、ふつうの Mac より守りが弱くなります。この Mac には、大事なデータやふだん使いのアカウントを置かないようにします。
+
 インストール直後は Wi-Fi が使えないことがあります。Root Patch を当てると直ります。それまでは、iPhone を USB でつないでインターネット共有を使います。
 
 <details>
