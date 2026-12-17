@@ -24,7 +24,7 @@
 ## OS が Sequoia の理由
 
 Chrome は Chrome 151(2026年7月)から macOS 13 以上が必要になり、Monterey では更新されません。Claude in Chrome を使うには、新しい Chrome が要ります。
-OpenCore Legacy Patcher(OCLP)を使うと、この機種にも Sequoia が入ります。OCLP の安定版(2.5.1)は Sequoia まで対応しています。
+OpenCore Legacy Patcher(OCLP)を使うと、この機種にも Sequoia が入ります。OCLP の安定版(2.5.1)は Sequoia まで対応しています。2026年12月の時点では、OCLP 2.5.1 と Sequoia 15.8.4 の組み合わせで入れています。
 
 ## Sequoia の入れ方
 
@@ -44,6 +44,19 @@ GitHub の [dortania/OpenCore-Legacy-Patcher のリリース](https://github.com
 1. OCLP を開き、「Create macOS Installer」→「Download macOS Installer」で、macOS Sequoia の最新版を選ぶ(15GB ほどダウンロードする)
 2. ダウンロードが終わったら、USB メモリを選んで書き込む
 3. 続けて出る確認で、「Build and Install OpenCore」を USB メモリに入れる
+
+<details>
+<summary>別の Mac で USB メモリを作る場合</summary>
+
+画面が固まって MacBook で作業しにくいときは、別の Mac(Apple シリコンでもよい)で USB メモリを作れます。2026年12月に M4 の MacBook Air で作りました。
+
+1. 作業する Mac で、Sequoia のインストーラーを落とす。`softwareupdate --list-full-installers` で版を見て、`softwareupdate --fetch-full-installer --full-installer-version 15.8.4` のように落とす(`/Applications/Install macOS Sequoia.app` ができる)
+2. OCLP を入れて開き、「Settings」の「Target Model」を **MacBookPro12,1** にする。作業する Mac のままだと、MacBook が起動しない OpenCore ができる
+3. 「Create macOS Installer」→「Use existing installer」で、落としたインストーラーを選んで USB メモリに書き込み、続けて OpenCore も USB メモリに入れる
+
+OCLP の pkg を入れると、アプリは `/Library/Application Support/Dortania/` に入り、`/Applications` には別名が置かれます。Launchpad に出ないときは、`open -a /Applications/OpenCore-Patcher.app` で開きます。
+
+</details>
 
 ### 3. USB メモリからの起動とインストール
 
