@@ -62,14 +62,14 @@ OCLP の pkg を入れると、アプリは `/Library/Application Support/Dortan
 
 1. Option キーを押したまま再起動し、「EFI Boot」を選ぶ
 2. OpenCore の画面で「Install macOS Sequoia」を選ぶ
-3. ディスクユーティリティで内蔵のディスク(Macintosh HD)を「APFS」で消去する
-4. 「macOS Sequoia をインストール」を選ぶ。途中で何回か再起動する。USB メモリは抜かない
+3. ディスクユーティリティで「表示」→「すべてのデバイスを表示」を選び、いちばん上の内蔵のディスクを、名前「Macintosh HD」、フォーマット「APFS」、方式「GUID パーティションマップ」で消去する(前の macOS とリカバリの領域もまとめて消える)
+4. 「macOS Sequoia をインストール」を選び、入れる先に「Macintosh HD」を選ぶ。途中で何回か再起動する。USB メモリは抜かない(30〜40 分)
 
 ### 4. インストール後の仕上げ
 
-1. 初期設定を済ませたら、OCLP を開き、「Build and Install OpenCore」を**内蔵のディスク**に入れる
-2. 「Post-Install Root Patch」を当てて、再起動する。グラフィックと Wi-Fi のパッチが当たる
-3. USB メモリを抜いて再起動し、そのまま Sequoia が起動すれば完了
+1. 初期設定を済ませてログインすると、OCLP が開き、Root Patch(グラフィック、Wi-Fi、カメラ)を自動で当てる。「Post-Install Root Patch」を開いて「Revert first to update or reinstall OCLP patches」と出ていれば、もう当たっている。「Revert Root Patches」は押さない
+2. OCLP の「Build and Install OpenCore」で、**内蔵のディスク**の EFI に OpenCore を入れる
+3. USB メモリを取り出してから再起動し、そのまま Sequoia が起動すれば完了
 
 Root Patch を当てると、macOS の保護(SIP)の一部がゆるみ、ふつうの Mac より守りが弱くなります。この Mac には、大事なデータやふだん使いのアカウントを置かないようにします。
 
