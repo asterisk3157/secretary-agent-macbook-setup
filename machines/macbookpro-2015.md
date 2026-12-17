@@ -48,7 +48,7 @@ GitHub の [dortania/OpenCore-Legacy-Patcher のリリース](https://github.com
 <details>
 <summary>別の Mac で USB メモリを作る場合</summary>
 
-画面が固まって MacBook で作業しにくいときは、別の Mac(Apple シリコンでもよい)で USB メモリを作れます。2026年12月に M4 の MacBook Air で作りました。
+画面が固まって MacBook で作業しにくいときは、別の Mac(Apple シリコンでもよい)で USB メモリを作れます。
 
 1. 作業する Mac で、Sequoia のインストーラーを落とす。`softwareupdate --list-full-installers` で版を見て、`softwareupdate --fetch-full-installer --full-installer-version 15.8.4` のように落とす(`/Applications/Install macOS Sequoia.app` ができる)
 2. OCLP を入れて開き、「Settings」の「Target Model」を **MacBookPro12,1** にする。作業する Mac のままだと、MacBook が起動しない OpenCore ができる
