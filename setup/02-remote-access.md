@@ -4,7 +4,7 @@
 
 ## Tailscale
 
-家の外から、この Mac に直接つなぐために使います。
+家の外から、この Mac に直接つなぐために使います。画面共有と SSH に使います。スマホから Claude Code を使うだけなら([setup/04-remote-control.md](04-remote-control.md))、Tailscale は要りません。
 
 1. [Tailscale](https://tailscale.com/download/mac) を入れて、自分のアカウントでログインする
 2. Tailscale の設定で、ログイン時に起動するようにする
@@ -36,6 +36,19 @@
 操作する側の Mac では、Finder の「移動」→「サーバへ接続」に `vnc://<Tailscale の名前>` を入れます。Windows やスマホからは、VNC のアプリでつなぎます。
 
 本体の画面が壊れていても、画面共有では見えます。
+
+### Windows からの画面共有
+
+Windows には Mac の画面共有のアプリがないので、VNC のアプリを使います。
+
+1. Mac の「画面共有」の「i」で、「VNC 使用者が画面を操作することを許可」をオンにし、VNC 用のパスワードを決める。パスワードは 8 文字までで、Mac のログインのパスワードとは別にする
+2. Windows に Tailscale を入れ、同じアカウントでログインする
+3. Windows に [RealVNC Viewer](https://www.realvnc.com/en/connect/download/viewer/)(無料)を入れる
+4. RealVNC Viewer のアドレスの欄に、Mac の Tailscale の名前を入れて、つなぐ。VNC 用のパスワードを聞かれたら入れる
+
+Mac のデスクトップが出て、マウスで操作できればつながっています。
+
+VNC のアプリは、打ったキーを暗号化しないことがあります。Tailscale の中は暗号化されているので、Tailscale の名前でつなぎ、同じ Wi-Fi の IP アドレスではつながないようにします。
 
 ## SSH
 
