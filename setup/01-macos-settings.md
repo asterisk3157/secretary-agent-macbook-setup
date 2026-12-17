@@ -21,7 +21,12 @@ sudo pmset -a sleep 0 disksleep 0 displaysleep 0 standby 0 hibernatemode 0 power
 1. 「システム設定」→「プライバシーとセキュリティ」→「FileVault」を切る(FileVault が入っていると自動ログインを選べない)
 2. 「システム設定」→「ユーザとグループ」→「自動ログイン」で、自分のユーザーを選ぶ
 
-FileVault を切ると、Mac を盗まれたときにストレージの中身を読まれます。パスワードや鍵は、この Mac に置きすぎないようにします。
+FileVault を切って自動ログインにすると、Mac を盗まれたときに、ストレージの中身を読まれるうえ、ログインしたままの Claude、Chrome、Tailscale もそのまま使われます。パスワードや鍵は、この Mac に置きすぎないようにします。
+盗まれたときは、別の機械から次のログインを切ります。
+
+- Tailscale:管理画面(https://login.tailscale.com/admin/machines)で、この Mac を消す
+- Claude:claude.ai の設定で、この Mac のログインを切る
+- Chrome:Google アカウントの「セキュリティ」→「お使いのデバイス」で、この Mac からログアウトする
 
 ## 自動の更新の停止
 
@@ -29,7 +34,7 @@ FileVault を切ると、Mac を盗まれたときにストレージの中身を
 sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false
 ```
 
-アプリ(Chrome、Claude)の更新は止めません。macOS の更新は、手が空いたときに自分で入れます。
+アプリ(Chrome、Claude)の更新は止めません。macOS の更新はセキュリティの直しも含むので、月に1回は「システム設定」→「一般」→「ソフトウェアアップデート」を見て、自分で入れます。
 
 ## 画面の通知とロックの停止
 
